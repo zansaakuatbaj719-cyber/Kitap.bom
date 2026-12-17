@@ -182,6 +182,7 @@ h1{font-size:clamp(1.4rem,4.2vw,2.8rem)}
 .evth.on{border-color:var(--accent)}
 .evlk{display:flex;flex-wrap:wrap;gap:8px}
 .evlk a{background:var(--accent);color:#fff;text-decoration:none;border-radius:16px;padding:5px 14px;font-size:.9rem}
+.bt2{display:inline-block;transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -286,7 +287,7 @@ var row=document.getElementById("row"),panel=document.getElementById("panel"),bt
 function count(){panel.querySelectorAll("[data-n]").forEach(function(e){var n=+e.dataset.n,i=0,st=Math.max(1,Math.round(n/40));var t=setInterval(function(){i=Math.min(n,i+st);e.textContent=i;if(i>=n)clearInterval(t)},25)});
 setTimeout(function(){panel.querySelectorAll("[data-w]").forEach(function(e){e.style.width=e.dataset.w+"%"})},60)}
 function open(i){btns.forEach(function(b,j){b.setAttribute("aria-expanded",j===i)});panel.innerHTML="<div class='bv'><div class='pages'>"+S[i].b()+"</div><div class='cover' style='background:"+S[i].c+"'><div class='cf'><small>Кітапханашы</small><h3>"+S[i].t+"</h3><span>❦</span></div><div class='cb'></div></div></div>";var bv=panel.firstChild;void bv.offsetHeight;setTimeout(function(){bv.classList.add("on");count()},120);try{history.replaceState(null,"","#"+"book"+i)}catch(e){}}
-S.forEach(function(s,i){var b=document.createElement("button");b.className="book";b.type="button";b.textContent=s.t;b.style.background=s.c;b.style.height=s.h+"px";b.setAttribute("aria-expanded","false");b.onclick=function(){reach(i);setTimeout(function(){open(i);panel.scrollIntoView({behavior:"smooth",block:"nearest"});setTimeout(function(){reach(i)},420)},450)};row.appendChild(b);btns.push(b);
+S.forEach(function(s,i){var b=document.createElement("button");b.className="book";b.type="button";var sp=document.createElement("span");sp.className="bt2";sp.textContent=s.t;b.appendChild(sp);b.style.background=s.c;b.style.height=s.h+"px";b.setAttribute("aria-expanded","false");b.onclick=function(){reach(i);setTimeout(function(){open(i);panel.scrollIntoView({behavior:"smooth",block:"nearest"});setTimeout(function(){reach(i)},420)},450)};row.appendChild(b);btns.push(b);
 if(i<S.length-1&&i%2===0){var sp=document.createElement("div");sp.style.cssText="width:20px;height:"+(s.h-40)+"px;background:var(--line);border-radius:2px;opacity:.5";row.appendChild(sp)}});
 function reach(i){var st=document.getElementById("stage").getBoundingClientRect(),b=btns[i].getBoundingClientRect(),a=document.getElementById("hand");a.style.left=(b.left+b.width/2-st.left-32)+"px";a.style.top=(b.top-st.top+8)+"px"}
 open(0);setTimeout(function(){reach(0)},400);
